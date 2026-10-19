@@ -1,11 +1,18 @@
 # TurboTUV
 
-TurboTUV is a C11 translation of NCAR's [TUV-x](https://github.com/NCAR/tuv-x)
-0.17.0 photolysis model, with all of TUV-x's scientific data compiled into the
-library. It computes the six radiation fields (direct, downward and upward flux
-and irradiance), actinic flux and spectral irradiance, and photolysis, heating
-and dose rates for atmospheric columns. It reads the original TUV-x JSON and
-YAML configurations unchanged.
+TurboTUV is an LLM experiment by the **NCAR Agentic Coding Task Force**,
+sponsored by the [Community Software Facility](https://ncarprojects.ucar.edu/csf)
+and the [NCAR Office of Strategic Projects AI Initiative](https://ncarprojects.ucar.edu/ai).
+In it, LLM coding agents translate NCAR's [TUV-x](https://github.com/NCAR/tuv-x)
+photolysis model to C, validate the translation against the original Fortran,
+and make it fast. The scientific software engineer (SSE) supervising the
+project is David Fillmore.
+
+The result is a C11 translation of TUV-x 0.17.0, with all of TUV-x's
+scientific data compiled into the library. It computes the six radiation
+fields (direct, downward and upward flux and irradiance), actinic flux and
+spectral irradiance, and photolysis, heating and dose rates for atmospheric
+columns. It reads the original TUV-x JSON and YAML configurations unchanged.
 
 The translation was validated against the original Fortran at
 double-precision roundoff on two toolchains, through 71.5 million direct

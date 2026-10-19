@@ -21,3 +21,5 @@
 [Repository](https://github.com/NCAR/TurboTUV) ·
 [Baseline](https://github.com/NCAR/TurboTUV/tree/baseline) ·
 [TUV-x](https://github.com/NCAR/tuv-x)
+
+*An LLM experiment by the NCAR Agentic Coding Task Force.*

@@ -11,6 +11,11 @@ TurboTUV was built in three stages:
 The repository began on 2026-10-16 as TurboSWLW and was renamed TurboTUV on
 2026-10-18.
 
+TurboTUV is an LLM experiment by the NCAR Agentic Coding Task Force (see
+[Home](Home)). Every commit is authored under the name of the supervising
+scientific software engineer. Commits from the 2026-10-19 review on also name
+Claude Opus 5.5, working in Claude Code, as co-author.
+
 ## The translation — 2026-10-18
 
 Twenty-one commits ported TUV-x from the numerical foundations up to the
