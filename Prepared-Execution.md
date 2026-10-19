@@ -17,8 +17,7 @@ tt_model_set_execution(model, TT_EXECUTION_PREPARED);  /* the default */
 ```
 
 A column runs 4.3–7.6x faster than the baseline and 5.4–6.8x faster than the
-original Fortran TUV-x; see [Performance](Performance), which also measures
-[what each optimization contributes](Performance#speedup-by-optimization). The generic path is
+original Fortran TUV-x; see [Performance](Performance). The generic path is
 the reviewed baseline code, unchanged. It remains the reference for every
 test and the fallback for every input the prepared path does not cover.
 
@@ -200,6 +199,37 @@ The generic run then computes the result or reports the error. Results and
 error statuses are therefore those of the generic path for every input, by
 construction. Only result and work storage are touched before the fallback,
 and the generic run overwrites both.
+
+## What each part contributes
+
+Switching off one optimization at a time shows what each contributes.
+[Performance](Performance#speedup-by-optimization) gives the method and the
+full tables. Share of the time saved from generic to prepared execution:
+
+| Optimization | tuv_5_4 Clang | tuv_5_4 GCC | ts1_tsmlt Clang | ts1_tsmlt GCC |
+| --- | ---: | ---: | ---: | ---: |
+| Spectrum plans | 83% | 86% | 76% | 79% |
+| Parameterized cross sections: affected bins only | 0% | 0% | 7% | 5% |
+| Equal spectra shared | 1% | 1% | 2% | 2% |
+| Rate terms, net | 7% | 6% | 4% | 4% |
+| Blocked Delta-Eddington | 10% | 8% | 9% | 9% |
+| O2 band cross sections once per run | 0% | 0% | 1% | 1% |
+| **Speedup, generic → prepared** | **5.16x** | **7.63x** | **4.32x** | **4.72x** |
+
+- **Spectrum plans dominate.** Alone, they make a column 2.8–3.9 times
+  faster. GCC gains most because its generic spectral kernels are the
+  slowest.
+- **Sharing and the plans overlap.** Most equal spectra are constant, so once
+  the plans precompute them, sharing saves only 30–70 µs. Without the plans
+  it would save 1.1–1.9 ms per tuv_5_4 column.
+- **The rate-term gain is net of two costs.** Omitting zero products and
+  precomputing constant products save 0.3–0.85 ms per column. Per term,
+  however, the term loop is slower than the generic sweep. With Clang, the
+  16-level tiles also double the rate stage; without them, Clang columns
+  would be 5–12% faster.
+- **The blocked solver gains in two ways.** Running 16 wavelengths in lock
+  step gives 55–70% of its gain. Fusing the mixing and scale, evaluating each
+  `exp` once and building rows in the elimination give the rest.
 
 ## Why the results are exact
 

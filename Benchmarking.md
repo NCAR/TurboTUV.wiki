@@ -160,5 +160,38 @@ With the GNU compilers, `tuvx-gnu`, `generic-gnu` and `prepared-gnu` print the
 same hash: TurboTUV reproduces TUV-x bit for bit. `tuvx-llvm` is reported as
 differing at roundoff.
 
-**Memory.** Peak memory is the maximum resident set size that
-`/usr/bin/time -l` reports on macOS for `turbotuv_bench CONFIG --columns 300`.
+## Measuring each optimization
+
+The [breakdown by optimization](Performance#speedup-by-optimization) comes
+from scratch builds, which are not part of the repository.
+- **Builds.** They reuse the objects of the two reference builds
+  (`build/c-gcc` and `build/c-llvm`) and recompile only the files involved:
+  `model_run.c`, `model_plan.c`, `spectrum_plan.c` and `radiation_block.c`,
+  and a copy of the benchmark.
+- **Stage timers.** A timer (`mach_absolute_time`) around each stage of a
+  column accumulates over the timed columns, in both execution modes. The
+  benchmark copy prints each stage's time per column. The stages are:
+  - geometry and radiator cross sections;
+  - O2 radiator optics, mixing, the solver and scaling;
+  - actinic flux and irradiance;
+  - reaction spectra, O2 reaction cross sections and rates.
+- **Switches.** One preprocessor macro switches off each optimization. The
+  Performance page lists what each switch does instead.
+- **Check.** Every variant must print the release build's hash for every
+  configuration. A switch that changed a result would be a bug in the switch.
+  - The check caught one. Zeroing the constant values let spectra that
+    differ only in their band overrides compare equal and be shared.
+  - Plans compare equal only when their constant values match, so the
+    corrected switch computes the constants as usual.
+- **Timing.** Each compiler ran eleven programs: the release benchmark and
+  the instrumented build, each in both modes, and the seven switches. They
+  ran on both configurations in five rotating rounds of 300 columns.
+- **Attribution.** An optimization's saving is the time it removes from its
+  stage between the generic and the prepared run. Where several act on one
+  stage, the switches divide its saving among them.
+- **Overhead.** The timers change a column's time by about 1% or less.
+
+## Memory
+
+Peak memory is the maximum resident set size that `/usr/bin/time -l` reports
+on macOS for `turbotuv_bench CONFIG --columns 300`.

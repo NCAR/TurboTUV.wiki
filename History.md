@@ -61,6 +61,7 @@ brought the suite to 39.
 | --- | --- |
 | [`f065626`](https://github.com/NCAR/TurboTUV/commit/f065626) | Prepared execution: spectrum plans, rate terms and blocked Delta-Eddington, adapted from TurboMICM's design. Bit-identical to the baseline, 4.3–7.6x faster. Generic execution kept and selectable. `tools/bench_compare.py` added. |
 | [`3f6a738`](https://github.com/NCAR/TurboTUV/commit/3f6a738) | `bench/tuvx_bench.F90`: the original TUV-x through the same column sweep. Prepared C is 5.4–6.8x faster than the Fortran and, with the GNU compilers, bit-identical to it. |
+| [`4dfc629`](https://github.com/NCAR/TurboTUV/commit/4dfc629) | The contribution of each optimization, measured by switching each off in scratch builds: spectrum plans 76–86% of the time saved, blocked Delta-Eddington 8–10%, rate terms 4–7%. The 16-level tiles of the rate sums were found to slow Clang by 5–12%. |
 
 The goal for this stage was a 2x speedup, with every result kept
 bit-identical. Profiling showed that most of a column's time went to spectral
@@ -73,4 +74,5 @@ values that cannot change between columns, and the speedup reached
 This wiki was written on 2026-10-19, from the repository's `README.md`,
 `docs/USAGE.md`, `docs/PORTING.md` and `docs/PERFORMANCE.md`, and from the
 source. Its validation counts and examples were checked against both
-toolchains at commit `3f6a738`.
+toolchains at commit `3f6a738`. The breakdown by optimization was added the
+same day, with commit `4dfc629`.

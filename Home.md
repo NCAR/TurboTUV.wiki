@@ -28,7 +28,7 @@ unchanged bit for bit.
 - [Validation](Validation): how the translation was verified, and the independent review
 - [Deviations from TUV-x](Deviations-from-TUV-x): where and why C differs from the Fortran
 - [Prepared Execution](Prepared-Execution): the performance design and why it is exact
-- [Performance](Performance): measured speedups, profiles, memory and method
+- [Performance](Performance): measured speedups, what each optimization contributes, profiles, memory and method
 - [Benchmarking](Benchmarking): the benchmark programs and how to reproduce every number
 - [Development](Development): repository layout, reference builds, tests, generators
 - [History](History): how the project was built, commit by commit
@@ -49,6 +49,11 @@ Two workloads were measured (see [Performance](Performance)):
 | | LLVM 23.1.3 | 5456 → 1054 µs, **5.18x** | 5580 → 1028 µs, **5.43x** |
 | ts1_tsmlt: 102 wavelengths, 121 levels, 73 photolysis + 4 heating rates | GNU 16.2.0 | 5170 → 1097 µs, **4.71x** | 6551 → 1080 µs, **6.07x** |
 | | LLVM 23.1.3 | 4089 → 946 µs, **4.32x** | 6242 → 923 µs, **6.76x** |
+
+Precomputing spectral values that cannot change between columns accounts for
+76–86% of the time saved. Delta-Eddington transfer in blocks of 16
+wavelengths accounts for 8–10%, and the rate sums for 4–7%. See
+[what each optimization contributes](Performance#speedup-by-optimization).
 
 ## Status
 
