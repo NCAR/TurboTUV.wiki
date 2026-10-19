@@ -17,7 +17,8 @@ tt_model_set_execution(model, TT_EXECUTION_PREPARED);  /* the default */
 ```
 
 A column runs 4.3–7.6x faster than the baseline and 5.4–6.8x faster than the
-original Fortran TUV-x; see [Performance](Performance). The generic path is
+original Fortran TUV-x; see [Performance](Performance), which also measures
+[what each optimization contributes](Performance#speedup-by-optimization). The generic path is
 the reviewed baseline code, unchanged. It remains the reference for every
 test and the fallback for every input the prepared path does not cover.
 
@@ -131,7 +132,9 @@ where `∞ · 0` would give NaN as it should.
 
 **Tiling.** The sums are computed for tiles of 16 levels, so that the
 partial sums stay in registers while the terms stream past. At each level,
-the wavelength order of the sum is the generic one.
+the wavelength order of the sum is the generic one. Measured, the tiles save
+5–11 µs per column with GCC but double the rate stage with Clang; see
+[Speedup by optimization](Performance#speedup-by-optimization).
 
 The O2 photolysis reaction takes its cross section in the Lyman-alpha and
 Schumann-Runge bins from the O2 band parameterization, evaluated once per run
