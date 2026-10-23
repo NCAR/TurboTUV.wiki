@@ -8,6 +8,13 @@ Three programs measure TurboTUV and check that its results do not change:
 | `tuvx_bench` | `bench/tuvx_bench.F90` | in a reference build (`TURBOTUV_REFERENCE_BUILD`), as `tests/tuvx_bench` |
 | `bench_compare.py` | `tools/bench_compare.py` | Python 3, no other packages |
 
+For the opt-in `reaper` branch, hash differences require full-value numerical
+gates tied to the exact binaries. Its `tools/reaper/compare.py` and gated
+`bench_compare.py` retain every sample and report a 95% lower paired speedup
+bound. See [REAPER](REAPER#final-whole-column-measurements) for the new method
+and source-pinned reproduction commands; the examples below describe the
+historical exact/hash comparison.
+
 ## turbotuv_bench
 
 ```text

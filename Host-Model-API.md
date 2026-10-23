@@ -201,6 +201,11 @@ hands the column to the generic sequence. Selecting `PREPARED` returns
 `TT_NOT_FOUND` if the plan could not be built, for example for lack of
 memory; runs are then generic. See [Prepared Execution](Prepared-Execution).
 
+On the `reaper` branch, `TT_EXECUTION_REAPER` (value 2) selects the additional
+roundoff-gated executor and optional matching static kernels. Prepared/generic
+values and the default are unchanged. See [REAPER](REAPER#selecting-the-mode)
+for generation, ownership, fallback and the measured configuration.
+
 ## Threads and processes
 
 A model has one active run at a time. Separate models are independent, with

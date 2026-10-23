@@ -81,3 +81,15 @@ This wiki was written on 2026-10-19, from the repository's `README.md`,
 source. Its validation counts and examples were checked against both
 toolchains at commit `3f6a738`. The breakdown by optimization was added the
 same day, with commit `4dfc629`.
+
+## REAPER — 2026-10-22 to 2026-10-23
+
+The `reaper` branch completes R0–R6 and spectral follow-ups, with generated
+C rate kernels, guarded spectral math/reuse, ordered transfer improvements,
+artifact lifecycle and deployment validation. Phases were committed and pushed
+separately. Final checkpoint [`31faffa`](https://github.com/NCAR/TurboTUV/commit/31faffaac395b4e6658eab6e378522b19efd234d)
+achieves **2.030x** on TS1/GCC against frozen prepared `main`, with a
+**2.025x** 95% lower bound. The user clarified that one primary case above
+2x completes this session; remaining cases are deferred. [REAPER](REAPER)
+records all four results, the numerical contract, reproducible evidence and
+handoff. The exact prepared/generic modes remain available and unchanged.

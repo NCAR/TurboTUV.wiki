@@ -6,6 +6,12 @@ the routine it translates, on the same inputs, at double-precision roundoff,
 with two compiler families. The record of each step is in
 [docs/PORTING.md](https://github.com/NCAR/TurboTUV/blob/main/docs/PORTING.md).
 
+The later opt-in `reaper` branch has separate 32/64-epsilon field gates and
+expanded numerical, lifecycle, sanitizer and deployment checks. Its final
+51-test C/Fortran suites and independent math evidence are recorded on
+[REAPER](REAPER#numerical-contract-and-validation). The historical translation
+comparisons below retain their original scope.
+
 ## Method
 
 - **The original as a library.** `tools/reference.py gcc|llvm` builds the

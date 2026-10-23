@@ -7,6 +7,26 @@ made, where the time goes and what each optimization contributes.
 [Prepared Execution](Prepared-Execution) explains the design, and
 [Benchmarking](Benchmarking) how to reproduce every number.
 
+## Additional REAPER result — 2026-10-23
+
+The opt-in `reaper` branch is compared with frozen prepared `main` at
+`9e149851af5bc48fc7ce64b5fbe50c6959ff2d51`, under field-specific roundoff gates.
+TS1/GCC completes the clarified one-case goal; the other three cases are
+reserved for follow-on sessions.
+
+| Configuration | Compiler | Prepared main | REAPER | Paired speedup | Lower 95% |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `tuv_5_4.json` | GCC | 1080.7 µs | 682.1 µs | **1.583x** | 1.580x |
+| `tuv_5_4.json` | Clang | 1081.0 µs | 635.9 µs | **1.700x** | 1.698x |
+| `ts1_tsmlt.json` | GCC | 1110.3 µs | 546.8 µs | **2.030x** | 2.025x |
+| `ts1_tsmlt.json` | Clang | 965.5 µs | 513.7 µs | **1.881x** | 1.877x |
+
+These new Apple M5/GCC 15.2/Clang 21.1.5 measurements use ten paired rounds
+and every returned field, with numerical gates tied to the timed binaries.
+They are separate from the older exact prepared-execution study below.
+See [REAPER](REAPER) for the method, implementation, validation and immutable
+evidence links. No numerical tolerance was relaxed to obtain the result.
+
 ## Against the C baseline
 
 `turbotuv_bench` built one model and evaluated 300 columns. Each column
@@ -113,9 +133,10 @@ purpose, because the port was validated against TUV-x bit for bit. In TUV-x
 | O2 band optics (radiator and reactions) | 77 µs | 77 µs |
 | geometry, gas optics, actinic flux | 38 µs | 29 µs |
 
-The prepared path is now bound by scalar `exp`, `pow` and `log` calls, which
-cannot be removed without changing results. It is also bound by work that is
-inherently O(levels²): the slant optical depths of the spherical geometry.
+At this historical exact prepared checkpoint, scalar `exp`, `pow` and `log`
+calls and the O(levels²) slant-depth implementation dominate the remaining
+profile. This does not establish a lower bound for alternate implementations;
+[REAPER](REAPER) subsequently improves the column under explicit roundoff gates.
 
 ## Speedup by optimization
 

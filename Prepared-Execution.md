@@ -1,5 +1,9 @@
 # Prepared Execution
 
+This page describes the two exact execution modes. The separate `reaper`
+branch adds an opt-in, roundoff-gated mode and an additional 2x result on
+TS1/GCC; see [REAPER](REAPER). The modes below retain their exact contracts.
+
 TurboTUV can run a column in two ways, with bit-identical results:
 
 - **Generic** (`TT_EXECUTION_GENERIC`) is the direct translation of TUV-x.
@@ -261,7 +265,7 @@ chemistry solver to TUV-x. That solution has four parts:
 
 | TurboMICM | TurboTUV |
 | --- | --- |
-| Generated C for a mechanism's sparse system | Plans built from the model's own prepared spectra. TUV-x's work is dense arrays over wavelength and level, where literal indices in generated code would save little. |
+| Generated C for a mechanism's sparse system | Plans built from the model's own prepared spectra. This was the original exact-path design; the later opt-in [REAPER](REAPER) branch also selects generated C rate kernels after measurement. |
 | A fingerprint guards against stale generated kernels | A plan is derived from the model when the model is built, so it cannot go stale |
 | Blocks of grid cells in lock step | Blocks of 16 wavelengths in lock step |
 | Generic kernels as fallback and reference | The generic path, selectable, the fallback for every unusual input |
@@ -285,9 +289,10 @@ than the time saved by the first column.
 - Discrete-ordinate transfer uses the generic solver. Its spectra and rates
   are prepared, but the blocked solver covers Delta-Eddington only.
 - With the `from host` solver, only spectra and rates are prepared.
-- After the prepared changes, a column is bound by irreducible scalar `exp`,
-  `pow` and `log` calls. The slant optical depths of the spherical geometry
-  also do O(levels²) work per wavelength.
+- Scalar `exp`, `pow` and `log` calls remain prominent in this historical
+  profile. The selected slant-depth implementation also does O(levels²) work
+  per wavelength. Neither observation proves those costs irreducible; see
+  the subsequent [REAPER](REAPER) results.
 
 [Performance](Performance#further-opportunities) lists the opportunities that
 remain.

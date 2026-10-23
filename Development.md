@@ -190,7 +190,8 @@ python3 tests/verify_data.py build/c-gcc/tests/dump_fixtures --manifest tests/ge
 
 | Ref | Meaning |
 | --- | --- |
-| `main` | current development: prepared execution, documentation |
+| `main` | exact prepared execution and its documentation |
+| `reaper` | opt-in roundoff-gated optimization; TS1/GCC achieves an additional 2x over frozen prepared main; [handoff](REAPER#evidence-and-resuming) |
 | `baseline` | the reviewed direct translation with the benchmark (`3376e9d`), kept unchanged as the performance reference |
 | `v0.1.0-baseline` | annotated tag on the same commit |
 

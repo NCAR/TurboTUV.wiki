@@ -24,6 +24,12 @@ for the hardware. A column then runs **4.3–7.6x faster than the C baseline and
 5.4–6.8x faster than the original Fortran TUV-x**, and every output is
 unchanged bit for bit.
 
+The opt-in [`reaper`](https://github.com/NCAR/TurboTUV/tree/reaper) branch now
+adds **2.030x over prepared main** for TS1/GCC (95% lower bound
+2.025x), under documented roundoff gates. This completes the clarified
+one-case session goal; the other three cases are deferred. See [REAPER](REAPER)
+for the new controls, all four results and the handoff.
+
 ## Start here
 
 - [Getting Started](Getting-Started): build, test, run the examples, call the library
@@ -35,12 +41,13 @@ unchanged bit for bit.
 - [Validation](Validation): how the translation was verified, and the independent review
 - [Deviations from TUV-x](Deviations-from-TUV-x): where and why C differs from the Fortran
 - [Prepared Execution](Prepared-Execution): the performance design and why it is exact
+- [REAPER](REAPER): further opt-in optimization, the additional 2x result, numerical gates and handoff
 - [Performance](Performance): measured speedups, what each optimization contributes, profiles, memory and method
 - [Benchmarking](Benchmarking): the benchmark programs and how to reproduce every number
 - [Development](Development): repository layout, reference builds, tests, generators
 - [History](History): how the project was built, commit by commit
 
-## Results at a glance
+## Historical exact prepared-execution results
 
 Median time per column on an Apple M5 Pro, single threaded, with speedups.
 Two workloads were measured (see [Performance](Performance)):
@@ -62,7 +69,10 @@ Precomputing spectral values that cannot change between columns accounts for
 wavelengths accounts for 8–10%, and the rate sums for 4–7%. See
 [what each optimization contributes](Performance#speedup-by-optimization).
 
-## Status
+## Historical exact prepared-execution baseline status
+
+The separate `reaper` checkpoint passes 51 C/Fortran tests per compiler and
+30 sanitizer tests; its full validation and limitations are on [REAPER](REAPER).
 
 - Version 0.1.0, C11 and the system math library only; optional NetCDF output
   in the runner.
